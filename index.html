@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b6e2f"><title>Utsab Seeds</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f2f4f7}
+header{background:#0b6e2f;color:#fff;padding:12px 8px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:19px}header p{margin:2px;font-size:11px}
+.main{display:flex;min-height:calc(100vh - 70px)}
+.sidebar{width:220px;background:#fff;border-right:1px solid #ddd;padding:8px;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sidebar button{display:block;width:100%;text-align:left;padding:11px 8px;border:0;background:#fff;cursor:pointer;font-weight:bold;font-size:14px;border-radius:7px;margin-bottom:3px}
+.sidebar button.active{background:#0b6e2f;color:#fff}.sidebar small{display:block;padding:8px 5px;color:#888;font-size:11px}
+.content{flex:1;padding:8px;max-width:1000px;min-width:0}.card{background:#fff;border-radius:10px;padding:10px;margin-bottom:8px;box-shadow:0 1px 4px #0001}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid4{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:4px 0}
+.stat{background:#eaf7ee;padding:5px 4px;border-radius:8px;text-align:center;min-height:56px;display:flex;flex-direction:column;justify-content:center}
+.stat b{font-size:16px;display:block;color:#0b6e2f}.stat small{font-size:11px}
+.stat.due{background:#fff3e0}.stat.due b{color:#e65100}.stat.comm{background:#e3f2fd}.stat.comm b{color:#1565c0}
+.stat.pkt{background:#f3e5f5}.stat.pkt b{color:#6a1b9a}.stat.sale{background:#e0f2f1}.stat.sale b{color:#00695c}.stat.people{background:#ede7f6}.stat.people b{color:#4527a0}
+.lbox{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0;width:100%}
+.lstat{background:#eaf7ee;padding:6px 4px;border-radius:6px;text-align:center;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lstat b{font-size:13px;color:#0b6e2f}
+.lstat.due{background:#fff3e0}.lstat.due b{color:#e65100}
+.lstat.comm{background:#e3f2fd}.lstat.comm b{color:#1565c0}
+.lstat.pkt{background:#f3e5f5}.lstat.pkt b{color:#6a1b9a}
+.lstat.ret{background:#fff3e0}.lstat.ret b{color:#e65100}
+.lstat.sale{background:#e0f2f1}.lstat.sale b{color:#00695c}
+input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
+button.btn{background:#0b6e2f;color:#fff;border:0;padding:11px;border-radius:7px;cursor:pointer;font-weight:bold;width:100%;margin-top:6px}
+button.btn2{background:#111;color:#fff;border:0;padding:9px 12px;border-radius:7px;cursor:pointer}
+button.del{background:#d32f2f;color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer}
+button.addBtn{background:#ff9800;color:#fff;border:0;padding:10px;border-radius:7px;cursor:pointer;font-weight:bold;width:100%}
+button.clearBtn{background:#888;color:#fff;border:0;padding:10px;border-radius:7px;cursor:pointer;font-weight:bold;width:100%}
+.top-actions{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin:4px 0}
+.top-actions button{padding:8px 2px;border-radius:20px;font-size:11px;font-weight:bold;cursor:pointer}
+.sync-up{background:#25D366;color:#fff;border:0}.sync-down{background:#fff;border:1px solid #ddd}.excel-btn{background:#217346;color:#fff;border:0}.excel-btn-light{background:#fff;color:#217346;border:1px solid #217346}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid #ddd;padding:6px;text-align:left}th{background:#eee}.hidden{display:none}
+.invoice{border:2px solid #0b6e2f;border-radius:8px;overflow:hidden;background:#fff;margin-top:8px}
+.inv-head{background:#0b6e2f;color:#fff;padding:14px;text-align:center}.inv-head h2{margin:0;font-size:22px}.inv-head p{margin:3px;font-size:12px}
+@media(max-width:700px){.main{flex-direction:column}.sidebar{width:100%;height:auto;position:sticky;top:54px;z-index:9;display:flex;overflow-x:auto;padding:6px}.sidebar button{min-width:105px;text-align:center;flex-shrink:0}.sidebar small{display:none}}
+@media print{body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{position:absolute;left:0;top:0;width:100%}}
+</style></head><body>
+<header><h1>UTSAB SEEDS COMPANY</h1><p>Watermelon Seeds • Distribution • Sales • Collection • Ledger</p></header>
+<div class="main">
+<div class="sidebar"><small>MENU</small>
+<button onclick="show('dash',this)" class="active">🏠 Dashboard</button>
+<button onclick="show('officer',this)">👨‍💼 Officers</button>
+<button onclick="show('retailer',this)">🏪 Retailers</button>
+<button onclick="show('stock',this)">📦 Stock</button>
+<button onclick="show('dist',this)">🚚 Distribution</button>
+<button onclick="show('sale',this)">🛒 Sales Report</button>
+<button onclick="show('coll',this)">💰 Collection</button>
+<button onclick="show('ret',this)">↩️ Return</button>
+<button onclick="show('ledger',this)">📒 Ledger</button>
+<button onclick="show('trans',this)">📋 Transactions</button>
+<button onclick="show('report',this)">📊 Report</button>
+<button onclick="show('settings',this)">⚙️ Settings</button>
+</div>
+<div class="content">
+<div id="dash" class="page">
+<div class="card"><h3>📊 Dashboard - <span id="dashDate"></span></h3>
+<div class="top-actions"><button class="sync-up" onclick="pushToCloud()">☁️ Upload</button><button class="sync-down" onclick="pullFromCloud()">⬇️ Download</button><button class="excel-btn" onclick="exportExcel()">📗 Excel</button><button class="excel-btn-light" onclick="exportExcel('today')">📗 Today</button></div>
+<div class="grid4"><div class="stat"><small>Total Distribution</small><b id="dDist">0 Tk</b><small id="dDistPkt"></small></div><div class="stat"><small>Today Collection</small><b id="dColl">0 Tk</b></div><div class="stat due"><small>Total Due</small><b id="dDue">0 Tk</b></div><div class="stat"><small>Stock</small><b id="dStock">0</b></div></div>
+<div class="grid4"><div class="stat sale"><small>Total Sold</small><b id="dSold">0</b><small id="dSoldAmt"></small></div><div class="stat pkt"><small>In Hand</small><b id="dInHand">0</b></div><div class="stat"><small>Returned</small><b id="dRet">0</b></div><div class="stat people"><small>People</small><b id="dPeople"></b></div></div></div>
+<div class="card"><h3>By Seed</h3><div id="dashByVariety"></div></div>
+<div class="card"><h3>By Person</h3><div id="dashByPerson"></div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+<div class="card"><h3>Distribution</h3><input type="date" id="filterDistDate" onchange="setTodayFilter('dist',this.value)"><div id="todayDistList"></div><b id="todayDistTotal"></b></div>
+<div class="card"><h3>Sales</h3><input type="date" id="filterSaleDate" onchange="setTodayFilter('sale',this.value)"><div id="todaySaleList2"></div><b id="todaySaleTotal"></b></div>
+<div class="card"><h3>Collection</h3><input type="date" id="filterCollDate" onchange="setTodayFilter('coll',this.value)"><div id="todayCollList"></div><b id="todayCollTotal"></b></div></div>
+<div class="card"><button class="btn" onclick="doPrint('dashPrint')">Print</button><div id="dashPrint" style="display:none"></div></div>
+</div>
+<div id="officer" class="page hidden"><div class="card"><h3>Add Officer</h3><input id="oName" placeholder="Name"><input id="oPhone" placeholder="Mobile"><input id="oArea" placeholder="Area"><button class="btn" onclick="saveOfficer()">Add Officer</button></div><div class="card"><div id="oList"></div></div></div>
+<div id="retailer" class="page hidden"><div class="card"><h3>Add Retailer</h3><input id="rShop" placeholder="Shop"><input id="rName" placeholder="Owner"><input id="rPhone" placeholder="Mobile"><input id="rArea" placeholder="Address"><select id="rOfficer"></select><button class="btn" onclick="saveRetailer()">Add Retailer</button></div><div class="card"><div id="rList"></div></div></div>
+<div id="stock" class="page hidden"><div class="card"><h3>Add Stock</h3><select id="sProduct" onchange="onProductSelect()"></select><div id="newProductBox"><div class="grid"><input id="sVariety" placeholder="Black Baby"><input id="sSize" placeholder="100g Kouta"></div></div><input id="sQty" type="number" placeholder="Packets"><button class="btn" onclick="addStock()">Add Stock</button></div><div class="card"><div id="pList"></div></div><div class="card"><div id="sList"></div></div></div>
+<div id="dist" class="page hidden"><div class="card"><h3>Distribution</h3><div class="grid"><input type="date" id="distDate"><select id="dTo"></select></div><select id="dVariety"></select><div class="grid"><input id="dQty" type="number" placeholder="Packets"><input id="dPrice" type="number" placeholder="Price"></div><button class="addBtn" onclick="addDistItem()">+ Add Item</button><div id="distList"></div><button class="btn" onclick="doDistMulti()">Confirm</button></div><div id="dInvoice"></div></div>
+<div id="sale" class="page hidden"><div class="card"><h3>Sales</h3><div class="grid"><input type="date" id="saleDate"><select id="sTo" onchange="onSalePersonChange()"></select></div><select id="sVariety2"></select><div class="grid"><input id="saleQty" type="number" placeholder="Sold"><input id="salePrice" type="number" placeholder="Price"></div><button class="addBtn" onclick="addSaleItem()">+ Add Item</button><div id="saleList"></div><button class="btn" onclick="doSaleMulti()">Confirm Sale</button></div></div>
+<div id="coll" class="page hidden"><div class="card"><h3>Collection</h3><input type="date" id="collDate"><select id="cTo"></select><input id="cAmt" type="number" placeholder="Amount"><select id="cMethod"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Bank</option></select><input id="cComm" type="number" placeholder="Commission"><button class="btn" onclick="doColl()">Confirm</button></div></div>
+<div id="ret" class="page hidden"><div class="card"><h3>Return</h3><input type="date" id="retDate"><select id="rtTo" onchange="onReturnPersonChange()"></select><select id="rtVariety"></select><div class="grid"><input id="rtQty" type="number" placeholder="Return"><input id="rtPrice" type="number" placeholder="Price"></div><button class="btn" onclick="doReturn()">Confirm Return</button></div></div>
+<div id="ledger" class="page hidden"><div class="card"><h3>Individual Ledger</h3><select id="lPerson" onchange="onLedgerPersonChange()"></select><div class="grid"><div><label>Category</label><select id="lCategory" onchange="showLedger()"><option value="All">All</option><option>Distribution</option><option>Sale</option><option>Collection</option><option>Return</option></select></div><div><label>Seed</label><select id="lVariety" onchange="onLedgerVarietyChange()"></select></div></div><div id="lView"></div><button class="btn" onclick="doPrint('lPrint')">Print Ledger</button><div id="lPrint" style="display:none"></div></div></div>
+<div id="trans" class="page hidden"><div class="card"><h3>All Transactions</h3>
+<div class="grid"><div><label>Category Filter</label><select id="tCategory" onchange="renderTrans()"><option value="All">All Categories</option><option value="Distribution">Distribution</option><option value="Sale">Sale</option><option value="Collection">Collection</option><option value="Return">Return</option></select></div>
+<div><label>Seed Filter</label><select id="tVariety" onchange="renderTrans()"></select></div></div>
+<div class="grid"><div><label>Person Type</label><select id="tPersonType" onchange="onTransPersonTypeChange()"><option value="All">All</option><option value="Officer">Officer Only</option><option value="Retailer">Retailer Only</option></select></div>
+<div><label>Person Filter</label><select id="tPerson" onchange="renderTrans()"></select></div></div>
+<button class="clearBtn" onclick="clearAllFilters()">🔄 Show Everything</button>
+<div id="transSummary" style="background:#f3e5f5;padding:10px;border-radius:8px;margin:8px 0;font-weight:bold"></div>
+<div id="transList"></div></div></div>
+<div id="report" class="page hidden"><div class="card"><h3>Reports</h3><input type="date" id="repFrom"><input type="date" id="repTo"><div class="grid"><select id="repCategory"><option value="All">All</option><option>Distribution</option><option>Sale</option><option>Collection</option><option>Return</option></select><select id="repVariety"></select></div><button class="btn" onclick="showReport()">Show Report</button><div id="repView"></div></div></div>
+<div id="settings" class="page hidden"><div class="card"><h3>Settings</h3><input id="compName"><input id="syncUrl" placeholder="Apps Script URL"><button class="btn" onclick="saveSettings()">Save</button>
+<div class="top-actions"><button class="sync-up" onclick="pushToCloud()">Upload</button><button class="sync-down" onclick="pullFromCloud()">Download</button><button class="excel-btn" onclick="exportExcel()">Excel</button><button class="excel-btn-light" onclick="exportExcel()">Today</button></div></div></div>
+</div></div>
+<div id="printArea" style="display:none"></div>
+<script>
+const SYNC_URL='https://script.google.com/macros/s/AKfycbw8CgwTOlRnfkTCHXpu0P5A6w8GRDzrLLITL2eN_9WbLs38SWng__LUerS8z5t9bDM-/exec';
+function el(id){return document.getElementById(id)}
+function setTxt(id,t){let e=el(id);if(e)e.textContent=t}
+function setHtml(id,h){let e=el(id);if(e)e.innerHTML=h}
+let DB;try{DB=JSON.parse(localStorage.getItem('utsab')||'{"officers":[],"retailers":[],"stock":[],"trans":[]}')}catch(e){DB={officers:[],retailers:[],stock:[],trans:[]}}
+if(!DB.products)DB.products=[];
+let settings;try{settings=JSON.parse(localStorage.getItem('utsab_set')||'{"name":"UTSAB SEEDS COMPANY","sync":""}')}catch(e){settings={name:'UTSAB SEEDS COMPANY',sync:''}}
+if(!settings.sync)settings.sync=SYNC_URL;
+let selectedLedgerId='',selectedCategory='All',selectedVariety='All',distItems=[],saleItems=[];
+function todayStr(){return new Date().toISOString().slice(0,10)}
+function fmt(n){return (Number(n)||0).toLocaleString('en-US')}
+function fmtTk(n){return fmt(n)+' Tk'}
+function fmtQty(n){return fmt(n)}
+function downloadCSV(f,rows){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download=f;a.click()}
+function exportExcel(){let rows=[['Date','Person','Type','Seed','Packets','Amount']];DB.trans.forEach(x=>rows.push([x.date,getName(x.person),x.type,x.variety||'',x.qty||'',x.type=='Sale'?x.saleAmount:x.amount]));downloadCSV('Utsab.csv',rows)}
+let filterDistDate=todayStr(),filterSaleDate=todayStr(),filterCollDate=todayStr();
+function setTodayFilter(t,v){if(t=='dist')filterDistDate=v;if(t=='sale')filterSaleDate=v;if(t=='coll')filterCollDate=v;render()}
+async function pushToCloud(){try{await fetch(settings.sync||SYNC_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(DB)});alert('Uploaded ✅')}catch(e){alert('Upload hoy nai, internet check koro')}}
+async function pullFromCloud(){try{let r=await fetch(settings.sync||SYNC_URL);DB=await r.json();if(!DB.products)DB.products=[];localStorage.setItem('utsab',JSON.stringify(DB));render();alert('Downloaded ✅')}catch(e){alert('Download hoy nai, internet check koro')}}
+function save(){localStorage.setItem('utsab',JSON.stringify(DB));render()}
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));el(id).classList.remove('hidden');if(btn){document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}render()}
+function doPrint(id){el('printArea').innerHTML=el(id).innerHTML;el('printArea').style.display='block';window.print();el('printArea').style.display='none'}
+function saveOfficer(){let n=el('oName').value.trim();if(!n)return;DB.officers.push({id:Date.now(),name:n,phone:el('oPhone').value,area:el('oArea').value});save()}
+function deleteOfficer(id){DB.officers=DB.officers.filter(x=>x.id!=id);save()}
+function saveRetailer(){DB.retailers.push({id:Date.now(),shop:el('rShop').value,name:el('rName').value,phone:el('rPhone').value,area:el('rArea').value,officer:el('rOfficer').value});save()}
+function deleteRetailer(id){DB.retailers=DB.retailers.filter(x=>x.id!=id);save()}
+function onProductSelect(){el('newProductBox').style.display=el('sProduct').value=='__new__'?'block':'none'}
+function addStock(){let v=el('sProduct').value,variety;if(v=='__new__'){variety=el('sVariety').value.trim()+' - '+el('sSize').value.trim();if(!DB.products.find(p=>p.variety==variety))DB.products.push({id:Date.now(),variety})}else variety=v;let q=+el('sQty').value||0;let ex=DB.stock.find(x=>x.variety==variety);ex?ex.qty+=q:DB.stock.push({variety,qty:q});save()}
+function getPerson(id){return DB.officers.find(o=>o.id==id)||DB.retailers.find(r=>r.id==id)}
+function getName(id){let p=getPerson(id);return p?(p.shop?p.shop+' - '+p.name:p.name):id}
+function allVarieties(){let s=new Set(DB.products.map(p=>p.variety));DB.stock.forEach(x=>s.add(x.variety));DB.trans.forEach(t=>{if(t.variety)s.add(t.variety)});return[...s]}
+function personVarieties(pid){return[...new Set(DB.trans.filter(x=>x.person==pid&&x.variety).map(x=>x.variety))]}
+function personInHandVarieties(pid){return personVarieties(pid).filter(v=>inHand(pid,v).dist>0)}
+function inHand(pid,variety){let t=DB.trans.filter(x=>x.person==pid&&(!variety||variety=='All'||x.variety==variety));let dist=t.filter(x=>x.type=='Distribution').reduce((s,x)=>s+(Number(x.qty)||0),0),ret=t.filter(x=>x.type=='Return').reduce((s,x)=>s+(Number(x.qty)||0),0),sold=t.filter(x=>x.type=='Sale').reduce((s,x)=>s+(Number(x.qty)||0),0);return{dist,ret,sold,inHand:dist-ret-sold}}
+function balance(pid){let t=DB.trans.filter(x=>x.person==pid);return t.filter(x=>x.type=='Distribution').reduce((s,x)=>s+x.amount,0)-t.filter(x=>x.type=='Collection').reduce((s,x)=>s+x.amount,0)+t.filter(x=>x.type=='Return').reduce((s,x)=>s+x.amount,0)}
+function rebuildLedgerVariety(){let lv=el('lVariety');if(!selectedLedgerId){lv.innerHTML='<option value="All">-- Select --</option>';return}let vars=personVarieties(selectedLedgerId);lv.innerHTML='<option value="All">All Seeds</option>'+vars.map(v=>`<option value="${v}">${v}</option>`).join('');lv.value=vars.includes(selectedVariety)?selectedVariety:'All';selectedVariety=lv.value}
+function onLedgerPersonChange(){selectedLedgerId=el('lPerson').value;selectedVariety='All';rebuildLedgerVariety();showLedger()}
+function onLedgerVarietyChange(){selectedVariety=el('lVariety').value;showLedger()}
+function onSalePersonChange(){let pid=el('sTo').value;el('sVariety2').innerHTML='<option value="">-- Select --</option>'+personInHandVarieties(pid).map(v=>`<option value="${v}">${v}</option>`).join('')}
+function onReturnPersonChange(){let pid=el('rtTo').value,vars=personInHandVarieties(pid);el('rtVariety').innerHTML='<option value="">-- Select --</option>'+vars.map(v=>`<option value="${v}">${v}</option>`).join('')}
+function totalInHand(){return[...DB.officers,...DB.retailers].reduce((s,p)=>s+inHand(String(p.id)).inHand,0)}
+function addDistItem(){distItems.push({variety:el('dVariety').value,qty:+el('dQty').value,price:+el('dPrice').value,amount:(+el('dQty').value)*(+el('dPrice').value)});setHtml('distList',distItems.map(x=>`<div>${x.variety} ${x.qty}</div>`).join(''))}
+function doDistMulti(){let to=el('dTo').value,date=el('distDate').value||todayStr();distItems.forEach(it=>{let st=DB.stock.find(x=>x.variety==it.variety);if(st)st.qty-=it.qty;DB.trans.push({id:Date.now()+Math.random(),date,type:'Distribution',person:to,...it})});save();distItems=[]}
+function addSaleItem(){saleItems.push({variety:el('sVariety2').value,qty:+el('saleQty').value,price:+el('salePrice').value,amount:(+el('saleQty').value)*(+el('salePrice').value)});setHtml('saleList',saleItems.map(x=>`<div>${x.variety} ${x.qty}</div>`).join(''))}
+function doSaleMulti(){let to=el('sTo').value,date=el('saleDate').value||todayStr();saleItems.forEach(it=>DB.trans.push({id:Date.now()+Math.random(),date,type:'Sale',person:to,variety:it.variety,qty:it.qty,price:it.price,amount:0,saleAmount:it.amount}));save();saleItems=[]}
+function doColl(){DB.trans.push({id:Date.now(),date:el('collDate').value||todayStr(),type:'Collection',person:el('cTo').value,amount:+el('cAmt').value,method:el('cMethod').value});save()}
+function doReturn(){let vr=el('rtVariety').value,q=+el('rtQty').value;let st=DB.stock.find(x=>x.variety==vr);if(st)st.qty+=q;DB.trans.push({id:Date.now(),date:el('retDate').value||todayStr(),type:'Return',person:el('rtTo').value,variety:vr,qty:q,price:+el('rtPrice').value,amount:-q*(+el('rtPrice').value)});save()}
+function deleteTrans(id){if(confirm('Delete?')){DB.trans=DB.trans.filter(x=>x.id!=id);save()}}
+function showLedger(){selectedCategory=el('lCategory').value;let id=selectedLedgerId;if(!id){setHtml('lView','<p>Select a person</p>');return}let all=DB.trans.filter(x=>x.person==id),vr=selectedVariety,cat=selectedCategory;let filtered=all.filter(x=>(cat=='All'||x.type==cat)&&(vr=='All'||x.variety==vr));let hand=inHand(id,vr);let d=all.filter(x=>x.type=='Distribution'&&(vr=='All'||x.variety==vr)),s=all.filter(x=>x.type=='Sale'&&(vr=='All'||x.variety==vr)),c=all.filter(x=>x.type=='Collection');let html=`<div class="invoice"><div class="inv-head"><h2>${settings.name}</h2><p>LEDGER - ${cat} | ${vr}</p></div><div style="padding:10px"><h3 style="margin:2px 0">${getName(id)}</h3><div class="lbox"><div class="lstat"><b>Distribution:</b> ${fmtQty(d.reduce((a,x)=>a+(Number(x.qty)||0),0))} pkt | ${fmt(d.reduce((a,x)=>a+x.amount,0))} Tk</div><div class="lstat sale"><b>Sales:</b> ${fmtQty(s.reduce((a,x)=>a+(Number(x.qty)||0),0))} pkt | ${fmt(s.reduce((a,x)=>a+(Number(x.saleAmount)||0),0))} Tk</div><div class="lstat comm"><b>Collection:</b> ${fmt(c.reduce((a,x)=>a+x.amount,0))} Tk</div><div class="lstat due"><b>Due:</b> ${fmt(balance(id))} Tk</div><div class="lstat pkt"><b>In Hand:</b> ${fmtQty(hand.inHand)} pkt</div><div class="lstat ret"><b>Return:</b> ${fmtQty(hand.ret)} pkt</div></div><table><tr><th>Date</th><th>Category</th><th>Seed</th><th>Details</th><th>Amount</th></tr>${filtered.map(x=>`<tr><td>${x.date}</td><td>${x.type}</td><td>${x.variety||'-'}</td><td>${x.qty?fmtQty(x.qty)+' pkt':''}</td><td>${fmt(x.type=='Sale'?(x.saleAmount||0):x.amount)} Tk</td></tr>`).join('')}</table></div></div>`;setHtml('lView',html);setHtml('lPrint',html)}
+function showReport(){setHtml('repView','<table><tr><th>Date</th><th>Person</th><th>Type</th><th>Amount</th></tr>'+DB.trans.map(x=>`<tr><td>${x.date}</td><td>${getName(x.person)}</td><td>${x.type}</td><td>${fmt(x.amount||x.saleAmount||0)}</td></tr>`).join('')+'</table>')}
+function saveSettings(){settings={name:el('compName').value,sync:el('syncUrl').value||SYNC_URL};localStorage.setItem('utsab_set',JSON.stringify(settings));alert('Saved')}
+function getFilteredTrans(){let cat=el('tCategory').value,vr=el('tVariety').value,type=el('tPersonType').value,per=el('tPerson').value;return DB.trans.filter(x=>{if(cat!='All'&&x.type!=cat)return false;if(vr!='All'&&x.variety!=vr)return false;if(per!='All'&&String(x.person)!=String(per))return false;if(type=='Officer'&&!DB.officers.some(o=>String(o.id)==String(x.person)))return false;if(type=='Retailer'&&!DB.retailers.some(r=>String(r.id)==String(x.person)))return false;return true})}
+function renderTrans(){let trans=getFilteredTrans();setHtml('transSummary',`Total ${trans.length} entries | Packets: ${fmtQty(trans.reduce((s,x)=>s+(Number(x.qty)||0),0))} | Amount: ${fmt(trans.reduce((s,x)=>s+(x.type=='Sale'?(Number(x.saleAmount)||0):(Number(x.amount)||0)),0))} Tk`);setHtml('transList',trans.length?`<table><tr><th>Date</th><th>Person</th><th>Type</th><th>Seed</th><th>Packets</th><th>Amount</th><th></th></tr>${trans.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${getName(x.person)}</td><td>${x.type}</td><td>${x.variety||'-'}</td><td>${x.qty?fmtQty(x.qty):'-'}</td><td>${fmt(x.type=='Sale'?(x.saleAmount||0):x.amount)} Tk</td><td><button class="del" onclick="deleteTrans(${x.id})">Delete</button></td></tr>`).join('')}</table>`:'<p>Ei filter e data nai</p>')}
+function rebuildTransPerson(){let type=el('tPersonType').value,cur=el('tPerson').value||'All',list=[];if(type=='All'||type=='Officer')list=list.concat(DB.officers.map(o=>`<option value="${o.id}">Officer: ${o.name}</option>`));if(type=='All'||type=='Retailer')list=list.concat(DB.retailers.map(r=>`<option value="${r.id}">Retailer: ${r.shop}</option>`));el('tPerson').innerHTML='<option value="All">All Persons</option>'+list.join('');el('tPerson').value=[...el('tPerson').options].some(o=>o.value==cur)?cur:'All'}
+function onTransPersonTypeChange(){rebuildTransPerson();renderTrans()}
+function clearAllFilters(){el('tCategory').value='All';el('tVariety').value='All';el('tPersonType').value='All';rebuildTransPerson();el('tPerson').value='All';renderTrans()}
+function render(){try{
+let keepTCat=el('tCategory').value,keepTVr=el('tVariety').value,keepTType=el('tPersonType').value,keepTPer=el('tPerson').value;
+let today=todayStr();setTxt('dashDate',today);setHtml('dPeople',`Officers: ${DB.officers.length}<br>Retailers: ${DB.retailers.length}`);
+let dist=DB.trans.filter(x=>x.type=='Distribution'),sale=DB.trans.filter(x=>x.type=='Sale'),td=DB.trans.filter(x=>x.date==today);
+setTxt('dDist',fmtTk(dist.reduce((s,x)=>s+x.amount,0)));setTxt('dDistPkt',fmtQty(dist.reduce((s,x)=>s+(Number(x.qty)||0),0))+' Packets');
+setTxt('dColl',fmtTk(td.filter(x=>x.type=='Collection').reduce((s,x)=>s+x.amount,0)));
+setTxt('dDue',fmtTk([...DB.officers,...DB.retailers].reduce((s,p)=>s+balance(String(p.id)),0)));
+setTxt('dStock',fmtQty(DB.stock.reduce((s,x)=>s+x.qty,0)));
+setTxt('dSold',fmtQty(sale.reduce((s,x)=>s+(Number(x.qty)||0),0)));setTxt('dSoldAmt',fmtTk(sale.reduce((s,x)=>s+(Number(x.saleAmount)||0),0)));
+setTxt('dInHand',fmtQty(totalInHand()));setTxt('dRet',fmtQty(DB.trans.filter(x=>x.type=='Return').reduce((s,x)=>s+(Number(x.qty)||0),0)));
+el('filterDistDate').value=filterDistDate;el('filterSaleDate').value=filterSaleDate;el('filterCollDate').value=filterCollDate;
+setHtml('dashByVariety','<table><tr><th>Seed</th><th>Dist</th><th>Sold</th><th>In Hand</th></tr>'+allVarieties().map(v=>`<tr><td>${v}</td><td>${fmtQty(dist.filter(x=>x.variety==v).reduce((s,x)=>s+(Number(x.qty)||0),0))}</td><td>${fmtQty(sale.filter(x=>x.variety==v).reduce((s,x)=>s+(Number(x.qty)||0),0))}</td><td>${fmtQty(dist.filter(x=>x.variety==v).reduce((s,x)=>s+(Number(x.qty)||0),0)-sale.filter(x=>x.variety==v).reduce((s,x)=>s+(Number(x.qty)||0),0))}</td></tr>`).join('')+'</table>');
+setHtml('dashByPerson','<table><tr><th>Name</th><th>In Hand</th><th>Due</th></tr>'+[...DB.officers.map(o=>({id:String(o.id),n:o.name})),...DB.retailers.map(r=>({id:String(r.id),n:r.shop}))].map(r=>`<tr><td>${r.n}</td><td>${fmtQty(inHand(r.id).inHand)}</td><td>${fmt(balance(r.id))} Tk</td></tr>`).join('')+'</table>');
+setHtml('oList',DB.officers.map(o=>`<div>${o.name} <button class="del" onclick="deleteOfficer(${o.id})">Delete</button></div>`).join(''));
+setHtml('rList',DB.retailers.map(r=>`<div>${r.shop} <button class="del" onclick="deleteRetailer(${r.id})">Delete</button></div>`).join(''));
+let curProd=el('sProduct').value;el('sProduct').innerHTML='<option value="__new__">+ New Product</option>'+DB.products.map(p=>`<option value="${p.variety}">${p.variety}</option>`).join('');if(curProd)el('sProduct').value=curProd;onProductSelect();
+setHtml('pList',DB.products.map(p=>`<div>${p.variety}</div>`).join(''));
+setHtml('sList',DB.stock.map(s=>`<div>${s.variety} - ${fmtQty(s.qty)}</div>`).join(''));
+let opts='<option value="">-- Select Person --</option>'+DB.officers.map(o=>`<option value="${o.id}">Officer: ${o.name}</option>`).join('')+DB.retailers.map(r=>`<option value="${r.id}">Retailer: ${r.shop}</option>`).join('');
+['dTo','cTo','rtTo','lPerson','sTo'].forEach(id=>{let e=el(id),cur=e.value||(id=='lPerson'?selectedLedgerId:'');e.innerHTML=opts;e.value=cur});
+if(el('lPerson').value)selectedLedgerId=el('lPerson').value;
+el('rOfficer').innerHTML='<option value="">Direct</option>'+DB.officers.map(o=>`<option value="${o.id}">${o.name}</option>`).join('');
+let keepDV=el('dVariety').value;el('dVariety').innerHTML='<option value="">-- Select --</option>'+allVarieties().map(v=>`<option>${v}</option>`).join('');el('dVariety').value=keepDV;
+if(selectedLedgerId)rebuildLedgerVariety();
+el('tVariety').innerHTML='<option value="All">All Seeds</option>'+allVarieties().map(v=>`<option value="${v}">${v}</option>`).join('');
+el('repVariety').innerHTML='<option value="All">All Seeds</option>'+allVarieties().map(v=>`<option value="${v}">${v}</option>`).join('');
+el('tCategory').value=keepTCat;el('tVariety').value=[...el('tVariety').options].some(o=>o.value==keepTVr)?keepTVr:'All';el('tPersonType').value=keepTType;rebuildTransPerson();el('tPerson').value=[...el('tPerson').options].some(o=>o.value==keepTPer)?keepTPer:'All';
+renderTrans();
+['distDate','saleDate','collDate','retDate'].forEach(id=>{if(!el(id).value)el(id).value=today});
+if(selectedLedgerId)showLedger();
+}catch(e){console.log(e)}}
+el('compName').value=settings.name;el('syncUrl').value=settings.sync;
+render();
+</script>
+</body></html>
